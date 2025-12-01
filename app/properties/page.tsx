@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { MapPin, BedDouble, Bath, Maximize, Search, SlidersHorizontal } from 'lucide-react';
+import { Search, SlidersHorizontal } from 'lucide-react';
 import { properties } from '@/lib/data';
+import PropertyCard from '@/components/PropertyCard';
+import ImageWithLoader from '@/components/ImageWithLoader';
 
 export default function PropertiesPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -28,11 +28,12 @@ export default function PropertiesPage() {
       {/* Hero Section */}
       <section className="relative h-[40vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image
+          <ImageWithLoader
             src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"
             alt="Properties"
             fill
             className="object-cover brightness-50"
+            priority
           />
         </div>
         <div className="relative z-10 text-center">
@@ -148,65 +149,7 @@ export default function PropertiesPage() {
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredProperties.map((property, index) => (
-                <motion.div
-                  key={property.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                >
-                  <Link href={`/properties/${property.id}`}>
-                    <div className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all transform hover:-translate-y-2 duration-300">
-                      <div className="relative h-64">
-                        <Image
-                          src={property.images[0]}
-                          alt={property.title}
-                          fill
-                          className="object-cover"
-                        />
-                        <div className="absolute top-4 right-4 bg-emerald-600 text-white px-4 py-2 rounded-full text-sm font-semibold">
-                          For {property.status === 'rent' ? 'Rent' : 'Sale'}
-                        </div>
-                        {property.featured && (
-                          <div className="absolute top-4 left-4 bg-yellow-500 text-white px-4 py-2 rounded-full text-sm font-semibold">
-                            Featured
-                          </div>
-                        )}
-                      </div>
-                      <div className="p-6">
-                        <div className="flex items-center text-gray-600 mb-2">
-                          <MapPin className="h-4 w-4 mr-1 flex-shrink-0" />
-                          <span className="text-sm">{property.location}</span>
-                        </div>
-                        <h3 className="text-xl font-bold text-gray-900 mb-2 line-clamp-2">
-                          {property.title}
-                        </h3>
-                        <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                          {property.description}
-                        </p>
-                        <div className="text-3xl font-bold text-emerald-600 mb-4">
-                          {property.currency}{property.price.toLocaleString()}
-                          {property.status === 'rent' && (
-                            <span className="text-base text-gray-600">/month</span>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-4 text-gray-600 border-t pt-4">
-                          <div className="flex items-center gap-1">
-                            <BedDouble className="h-4 w-4" />
-                            <span className="text-sm">{property.bedrooms}</span>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <Bath className="h-4 w-4" />
-                            <span className="text-sm">{property.bathrooms}</span>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <Maximize className="h-4 w-4" />
-                            <span className="text-sm">{property.area}m²</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
+                <PropertyCard key={property.id} property={property} index={index} />
               ))}
             </div>
           )}
