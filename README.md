@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sequoia Projects Ltd - Real Estate Website
+
+A modern, responsive real estate website built with Next.js 16, TypeScript, and Tailwind CSS v4.
+
+## Features
+
+### Core Functionality
+- **Modern Homepage** with hero section, featured properties, services showcase, and testimonials
+- **Property Listings** with advanced filtering by status (rent/sale) and property type
+- **Individual Property Pages** with image galleries, amenities, and contact forms
+- **About Page** showcasing company mission, values, team members, and statistics
+- **Services Page** detailing all five core services with detailed features
+- **Contact Page** with comprehensive contact form and business information
+
+### Technical Features
+- ⚡ **Next.js 16** with React 19 and App Router
+- 🎨 **Tailwind CSS v4** for modern, responsive styling
+- ✨ **Framer Motion** for smooth animations and transitions
+- 🎯 **TypeScript** for type safety
+- 📱 **Fully Responsive** design for all devices
+- 🖼️ **Unsplash Integration** for high-quality property images
+- 🎭 **Modern UI/UX** with hover effects, animations, and smooth transitions
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 20+
+- npm or yarn
 
+### Installation
+
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Run the development server:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+seqproject/
+├── app/
+│   ├── about/page.tsx
+│   ├── contact/page.tsx
+│   ├── properties/
+│   │   ├── [id]/page.tsx
+│   │   └── page.tsx
+│   ├── services/page.tsx
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+├── components/
+│   ├── Navigation.tsx
+│   └── Footer.tsx
+├── lib/
+│   └── data.ts
+└── public/
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Customization
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Adding New Properties
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Edit `lib/data.ts` and add new property objects to the `properties` array.
+
+### Updating Team Members
+
+Modify the `teamMembers` array in `lib/data.ts`.
+
+### Changing Colors
+
+The site uses emerald as the primary color. Update Tailwind classes or modify `tailwind.config.ts`.
+
+## Technologies Used
+
+- Next.js 16, React 19, TypeScript
+- Tailwind CSS v4, Framer Motion
+- Lucide React (icons), Unsplash (images)
+
+## Company Information
+
+**Sequoia Projects Ltd**
+- Founded: 2017
+- Location: Abuja, Nigeria
+- Email: info@seqprojects.com
+- Phone: +234 803 456 7890
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The easiest way to deploy is to use the [Vercel Platform](https://vercel.com/new).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Check out the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
