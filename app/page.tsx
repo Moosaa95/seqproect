@@ -35,7 +35,7 @@ export default function HomePage() {
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[85vh] sm:min-h-[90vh] md:h-screen flex items-center justify-center overflow-hidden">
         {/* Sliding Background Images with Parallax */}
         <motion.div style={{ y }} className="absolute inset-0 z-0 will-change-transform">
           {heroImages.map((image, index) => (
@@ -98,7 +98,7 @@ export default function HomePage() {
               <span className="text-white font-medium">Premier Real Estate Since 2017</span>
             </motion.div>
 
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-bold text-white mb-6 leading-tight px-4">
               Your Complete<br />
               <span className="bg-gradient-to-r from-gray-200 to-gray-400 bg-clip-text text-transparent">
                 Real Estate Solution
@@ -108,7 +108,7 @@ export default function HomePage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="text-xl md:text-2xl text-gray-100 mb-6 max-w-3xl mx-auto leading-relaxed"
+              className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-100 mb-6 max-w-3xl mx-auto leading-relaxed px-4"
             >
               From luxury properties to construction, management to consultancy
             </motion.p>
@@ -118,7 +118,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="flex flex-wrap gap-3 justify-center mb-10 max-w-4xl mx-auto"
+              className="flex flex-wrap gap-2 sm:gap-3 justify-center mb-10 max-w-4xl mx-auto px-4"
             >
               {[
                 { icon: Building2, label: 'Real Estate' },
@@ -132,10 +132,10 @@ export default function HomePage() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.6 + index * 0.1 }}
-                  className="bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 flex items-center gap-2"
+                  className="bg-white/10 backdrop-blur-md px-3 sm:px-4 py-2 rounded-full border border-white/20 flex items-center gap-2"
                 >
-                  <service.icon className="h-4 w-4 text-gray-300" />
-                  <span className="text-white text-sm font-medium">{service.label}</span>
+                  <service.icon className="h-4 w-4 text-gray-300 flex-shrink-0" />
+                  <span className="text-white text-xs sm:text-sm font-medium whitespace-nowrap">{service.label}</span>
                 </motion.div>
               ))}
             </motion.div>
@@ -143,21 +143,21 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center"
+              className="flex flex-col sm:flex-row gap-4 justify-center px-4"
             >
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full sm:w-auto">
                 <Link
                   href="/properties"
-                  className="bg-[#3a3a41] text-white px-8 py-4 rounded-xl hover:shadow-2xl hover:shadow-gray-500/50 transition-all font-semibold flex items-center justify-center gap-2 group hover:bg-[#2a2a31]"
+                  className="bg-[#3a3a41] text-white px-6 sm:px-8 py-4 rounded-xl hover:shadow-2xl hover:shadow-gray-500/50 transition-all font-semibold flex items-center justify-center gap-2 group hover:bg-[#2a2a31] w-full"
                 >
                   Explore Properties
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </motion.div>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full sm:w-auto">
                 <Link
                   href="/contact"
-                  className="bg-white/10 backdrop-blur-md text-white border-2 border-white/50 px-8 py-4 rounded-xl hover:bg-white hover:text-gray-900 transition-all font-semibold"
+                  className="bg-white/10 backdrop-blur-md text-white border-2 border-white/50 px-6 sm:px-8 py-4 rounded-xl hover:bg-white hover:text-gray-900 transition-all font-semibold w-full text-center"
                 >
                   Contact Us
                 </Link>
@@ -171,7 +171,7 @@ export default function HomePage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2 }}
-          className="absolute bottom-32 left-1/2 transform -translate-x-1/2 z-20 flex gap-2"
+          className="absolute bottom-24 sm:bottom-32 left-1/2 transform -translate-x-1/2 z-20 flex gap-2"
         >
           {heroImages.map((_, index) => (
             <button
@@ -182,8 +182,8 @@ export default function HomePage() {
               <div
                 className={`h-1 rounded-full transition-all duration-300 ${
                   currentImageIndex === index
-                    ? 'w-12 bg-white'
-                    : 'w-8 bg-white/40 group-hover:bg-white/60'
+                    ? 'w-8 sm:w-12 bg-white'
+                    : 'w-6 sm:w-8 bg-white/40 group-hover:bg-white/60'
                 }`}
               />
             </button>
@@ -195,7 +195,7 @@ export default function HomePage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-20"
+          className="absolute bottom-8 sm:bottom-12 left-1/2 transform -translate-x-1/2 z-20"
         >
           <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center backdrop-blur-sm">
             <motion.div
@@ -208,16 +208,16 @@ export default function HomePage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-[#3a3a41]">
+      <section className="py-12 sm:py-16 bg-[#3a3a41]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center text-white">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <div className="text-4xl md:text-5xl font-bold mb-2">8+</div>
-              <div className="text-gray-200">Years Experience</div>
+              <div className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">8+</div>
+              <div className="text-gray-200 text-sm sm:text-base">Years Experience</div>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -225,8 +225,8 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <div className="text-4xl md:text-5xl font-bold mb-2">50+</div>
-              <div className="text-gray-200">Properties Managed</div>
+              <div className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">50+</div>
+              <div className="text-gray-200 text-sm sm:text-base">Properties Managed</div>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -234,8 +234,8 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <div className="text-4xl md:text-5xl font-bold mb-2">200+</div>
-              <div className="text-gray-200">Happy Clients</div>
+              <div className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">200+</div>
+              <div className="text-gray-200 text-sm sm:text-base">Happy Clients</div>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -243,31 +243,31 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
-              <div className="text-4xl md:text-5xl font-bold mb-2">5</div>
-              <div className="text-gray-200">Core Services</div>
+              <div className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">5</div>
+              <div className="text-gray-200 text-sm sm:text-base">Core Services</div>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Featured Properties */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-12 sm:py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-12 px-4"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               Featured Properties
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
               Discover our handpicked selection of premium properties
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {featuredProperties.map((property, index) => (
               <PropertyCard key={property.id} property={property} index={index} />
             ))}
@@ -293,23 +293,23 @@ export default function HomePage() {
       </section>
 
       {/* Services Section */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-12 px-4"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               Our Services
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
               Comprehensive real estate solutions tailored to your needs
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {services.map((service, index) => {
               const iconMap: Record<string, any> = {
                 Building2,
@@ -351,23 +351,23 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 bg-gray-900">
+      <section className="py-12 sm:py-20 bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-12 px-4"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
               What Our Clients Say
             </h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto">
               Don't just take our word for it
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {testimonials.map((testimonial, index) => (
               <motion.div
                 key={testimonial.name}
@@ -406,29 +406,30 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-[#3a3a41]">
+      <section className="py-12 sm:py-20 bg-[#3a3a41]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            className="px-4"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
               Ready to Find Your Dream Property?
             </h2>
-            <p className="text-xl text-gray-200 mb-8">
+            <p className="text-lg sm:text-xl text-gray-200 mb-8">
               Let us help you find the perfect space that meets all your needs
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/properties"
-                className="bg-white text-[#3a3a41] px-8 py-4 rounded-lg hover:bg-gray-100 transition-all transform hover:scale-105 font-semibold"
+                className="bg-white text-[#3a3a41] px-6 sm:px-8 py-4 rounded-lg hover:bg-gray-100 transition-all transform hover:scale-105 font-semibold text-center"
               >
                 Browse Properties
               </Link>
               <Link
                 href="/contact"
-                className="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white hover:text-[#3a3a41] transition-all font-semibold"
+                className="bg-transparent border-2 border-white text-white px-6 sm:px-8 py-4 rounded-lg hover:bg-white hover:text-[#3a3a41] transition-all font-semibold text-center"
               >
                 Get in Touch
               </Link>

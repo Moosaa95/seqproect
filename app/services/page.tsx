@@ -18,7 +18,7 @@ export default function ServicesPage() {
   return (
     <div className="pt-20 min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="relative h-[50vh] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[40vh] sm:min-h-[45vh] md:h-[50vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&q=80"
@@ -31,7 +31,7 @@ export default function ServicesPage() {
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-6xl font-bold text-white mb-4"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4"
           >
             Our Services
           </motion.h1>
@@ -39,7 +39,7 @@ export default function ServicesPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-xl text-gray-200 max-w-2xl mx-auto"
+            className="text-base sm:text-lg md:text-xl text-gray-200 max-w-2xl mx-auto px-4"
           >
             Comprehensive real estate solutions tailored to your needs
           </motion.p>
@@ -81,7 +81,7 @@ export default function ServicesPage() {
                 >
                   {/* Image */}
                   <div className={`${!isEven ? 'md:order-2' : ''}`}>
-                    <div className="relative h-[400px] rounded-2xl overflow-hidden shadow-2xl">
+                    <div className="relative h-[300px] sm:h-[350px] md:h-[400px] lg:h-[450px] rounded-2xl overflow-hidden shadow-2xl">
                       <Image
                         src={
                           index === 0
@@ -106,10 +106,10 @@ export default function ServicesPage() {
                     <div className="bg-emerald-100 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
                       <Icon className="h-8 w-8 text-emerald-600" />
                     </div>
-                    <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
                       {service.title}
                     </h3>
-                    <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+                    <p className="text-base sm:text-lg text-gray-700 mb-6 leading-relaxed">
                       {service.description}
                     </p>
 

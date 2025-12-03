@@ -26,7 +26,7 @@ export default function PropertiesPage() {
   return (
     <div className="pt-20 min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="relative h-[40vh] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[35vh] sm:min-h-[40vh] md:h-[40vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <ImageWithLoader
             src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"
@@ -40,7 +40,7 @@ export default function PropertiesPage() {
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-6xl font-bold text-white mb-4"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4"
           >
             Our Properties
           </motion.h1>
@@ -48,7 +48,7 @@ export default function PropertiesPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-xl text-gray-200"
+            className="text-base sm:text-lg md:text-xl text-gray-200 px-4"
           >
             Find your perfect space from our curated collection
           </motion.p>
@@ -72,10 +72,10 @@ export default function PropertiesPage() {
             </div>
 
             {/* Status Filter */}
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setFilterStatus('all')}
-                className={`px-6 py-3 rounded-lg font-medium transition-colors ${
+                className={`px-4 sm:px-6 py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
                   filterStatus === 'all'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -85,7 +85,7 @@ export default function PropertiesPage() {
               </button>
               <button
                 onClick={() => setFilterStatus('rent')}
-                className={`px-6 py-3 rounded-lg font-medium transition-colors ${
+                className={`px-4 sm:px-6 py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
                   filterStatus === 'rent'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -95,7 +95,7 @@ export default function PropertiesPage() {
               </button>
               <button
                 onClick={() => setFilterStatus('sale')}
-                className={`px-6 py-3 rounded-lg font-medium transition-colors ${
+                className={`px-4 sm:px-6 py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
                   filterStatus === 'sale'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -106,12 +106,12 @@ export default function PropertiesPage() {
             </div>
 
             {/* Type Filter */}
-            <div className="relative">
+            <div className="relative w-full md:w-auto">
               <SlidersHorizontal className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
               <select
                 value={filterType}
                 onChange={(e) => setFilterType(e.target.value)}
-                className="pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent appearance-none bg-white"
+                className="w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent appearance-none bg-white text-sm sm:text-base"
               >
                 {propertyTypes.map(type => (
                   <option key={type} value={type}>

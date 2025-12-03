@@ -37,7 +37,7 @@ export default function ContactPage() {
   return (
     <div className="pt-20 min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="relative h-[40vh] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[35vh] sm:min-h-[40vh] md:h-[40vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
             src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&q=80"
@@ -50,7 +50,7 @@ export default function ContactPage() {
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-6xl font-bold text-white mb-4"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4"
           >
             Get in Touch
           </motion.h1>
@@ -58,7 +58,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-xl text-gray-200"
+            className="text-base sm:text-lg md:text-xl text-gray-200 px-4"
           >
             We'd love to hear from you
           </motion.p>
@@ -276,7 +276,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-2xl overflow-hidden shadow-2xl h-[500px] bg-gray-800"
+            className="rounded-2xl overflow-hidden shadow-2xl h-[300px] sm:h-[400px] md:h-[500px] bg-gray-800"
           >
             {/* Placeholder for map - You can integrate Google Maps or another map service here */}
             <div className="w-full h-full flex items-center justify-center">
