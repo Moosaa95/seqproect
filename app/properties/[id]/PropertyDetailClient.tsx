@@ -43,10 +43,10 @@ export default function PropertyDetailClient({ property }: { property: Property 
   };
 
   return (
-    <div className="pt-20 min-h-screen bg-gray-50">
+    <div className="pt-20 min-h-screen bg-gray-50 overflow-x-hidden">
       {/* Back Button */}
       <div className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full">
           <Link
             href="/properties"
             className="inline-flex items-center gap-2 text-gray-600 hover:text-emerald-600 transition-colors"
@@ -66,15 +66,16 @@ export default function PropertyDetailClient({ property }: { property: Property 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white rounded-3xl overflow-hidden shadow-xl"
+              className="bg-white rounded-3xl overflow-hidden shadow-xl w-full"
             >
-              <div className="relative h-[500px] group">
+              <div className="relative h-64 sm:h-80 md:h-96 lg:h-[500px] group overflow-hidden w-full">
                 <ImageWithLoader
                   src={property.images[currentImageIndex]}
                   alt={property.title}
                   fill
                   className="object-cover"
                   priority
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 800px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
@@ -99,20 +100,26 @@ export default function PropertyDetailClient({ property }: { property: Property 
                 </div>
               </div>
               {property.images.length > 1 && (
-                <div className="grid grid-cols-3 gap-3 p-4 bg-gray-50">
+                <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 bg-gray-50">
                   {property.images.map((image, index) => (
                     <motion.button
                       key={index}
                       onClick={() => setCurrentImageIndex(index)}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className={`relative h-24 rounded-xl overflow-hidden transition-all ${
+                      className={`relative h-16 sm:h-20 md:h-24 rounded-xl overflow-hidden transition-all ${
                         currentImageIndex === index
-                          ? 'ring-4 ring-emerald-600 shadow-lg'
+                          ? 'ring-2 sm:ring-4 ring-emerald-600 shadow-lg'
                           : 'ring-1 ring-gray-200 hover:ring-emerald-300'
                       }`}
                     >
-                      <ImageWithLoader src={image} alt={`View ${index + 1}`} fill className="object-cover" />
+                      <ImageWithLoader
+                        src={image}
+                        alt={`View ${index + 1}`}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 33vw, 150px"
+                      />
                     </motion.button>
                   ))}
                 </div>
@@ -124,22 +131,22 @@ export default function PropertyDetailClient({ property }: { property: Property 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white rounded-2xl p-8 shadow-lg"
+              className="bg-white rounded-2xl p-4 sm:p-6 md:p-8 shadow-lg w-full"
             >
-              <div className="flex items-start justify-between mb-6">
-                <div>
-                  <h1 className="text-4xl font-bold text-gray-900 mb-2">{property.title}</h1>
+              <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-6">
+                <div className="flex-1 min-w-0 w-full">
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2 break-words">{property.title}</h1>
                   <div className="flex items-center text-gray-600">
-                    <MapPin className="h-5 w-5 mr-2" />
-                    <span className="text-lg">{property.location}</span>
+                    <MapPin className="h-4 w-4 sm:h-5 sm:w-5 mr-2 flex-shrink-0" />
+                    <span className="text-sm sm:text-base md:text-lg">{property.location}</span>
                   </div>
                 </div>
-                <div className="text-right">
-                  <div className="text-4xl font-bold text-emerald-600">
+                <div className="text-left sm:text-right w-full sm:w-auto flex-shrink-0">
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-emerald-600 whitespace-nowrap">
                     {property.currency}{property.price.toLocaleString()}
                   </div>
                   {property.status === 'rent' && (
-                    <div className="text-gray-600">/month</div>
+                    <div className="text-sm sm:text-base text-gray-600">/month</div>
                   )}
                 </div>
               </div>
@@ -170,26 +177,26 @@ export default function PropertyDetailClient({ property }: { property: Property 
 
               {/* Description */}
               <div className="mt-6">
-                <h2 className="text-2xl font-bold text-gray-900 mb-4">Description</h2>
-                <p className="text-gray-700 leading-relaxed">{property.description}</p>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Description</h2>
+                <p className="text-gray-700 text-sm sm:text-base leading-relaxed">{property.description}</p>
               </div>
 
               {/* Property Type */}
-              <div className="mt-6 flex gap-4">
-                <div className="bg-gray-50 px-4 py-2 rounded-lg">
-                  <span className="text-sm text-gray-600">Type: </span>
-                  <span className="font-semibold text-gray-900">{property.type}</span>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <div className="bg-gray-50 px-3 sm:px-4 py-2 rounded-lg">
+                  <span className="text-xs sm:text-sm text-gray-600">Type: </span>
+                  <span className="font-semibold text-gray-900 text-sm sm:text-base">{property.type}</span>
                 </div>
                 {property.units && (
-                  <div className="bg-gray-50 px-4 py-2 rounded-lg">
-                    <span className="text-sm text-gray-600">Units: </span>
-                    <span className="font-semibold text-gray-900">{property.units}</span>
+                  <div className="bg-gray-50 px-3 sm:px-4 py-2 rounded-lg">
+                    <span className="text-xs sm:text-sm text-gray-600">Units: </span>
+                    <span className="font-semibold text-gray-900 text-sm sm:text-base">{property.units}</span>
                   </div>
                 )}
                 {property.garages && (
-                  <div className="bg-gray-50 px-4 py-2 rounded-lg">
-                    <span className="text-sm text-gray-600">Garages: </span>
-                    <span className="font-semibold text-gray-900">{property.garages}</span>
+                  <div className="bg-gray-50 px-3 sm:px-4 py-2 rounded-lg">
+                    <span className="text-xs sm:text-sm text-gray-600">Garages: </span>
+                    <span className="font-semibold text-gray-900 text-sm sm:text-base">{property.garages}</span>
                   </div>
                 )}
               </div>
@@ -200,16 +207,16 @@ export default function PropertyDetailClient({ property }: { property: Property 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-white rounded-2xl p-8 shadow-lg"
+              className="bg-white rounded-2xl p-6 sm:p-8 shadow-lg"
             >
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Amenities</h2>
-              <div className="grid md:grid-cols-2 gap-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6">Amenities</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {property.amenities.map((amenity, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <div className="bg-emerald-100 p-2 rounded-full">
-                      <Check className="h-5 w-5 text-emerald-600" />
+                  <div key={index} className="flex items-center gap-2 sm:gap-3">
+                    <div className="bg-emerald-100 p-1.5 sm:p-2 rounded-full flex-shrink-0">
+                      <Check className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600" />
                     </div>
-                    <span className="text-gray-700">{amenity}</span>
+                    <span className="text-gray-700 text-sm sm:text-base">{amenity}</span>
                   </div>
                 ))}
               </div>
@@ -222,35 +229,35 @@ export default function PropertyDetailClient({ property }: { property: Property 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="bg-white rounded-2xl p-6 shadow-lg sticky top-28"
+              className="bg-white rounded-2xl p-5 sm:p-6 shadow-lg lg:sticky lg:top-28"
             >
-              <h3 className="text-xl font-bold text-gray-900 mb-6">Contact Agent</h3>
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 sm:mb-6">Contact Agent</h3>
 
               {/* Agent Info */}
-              <div className="mb-6 pb-6 border-b">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="bg-emerald-100 p-3 rounded-full">
-                    <User className="h-8 w-8 text-emerald-600" />
+              <div className="mb-4 sm:mb-6 pb-4 sm:pb-6 border-b">
+                <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+                  <div className="bg-emerald-100 p-2 sm:p-3 rounded-full flex-shrink-0">
+                    <User className="h-6 w-6 sm:h-8 sm:w-8 text-emerald-600" />
                   </div>
-                  <div>
-                    <div className="font-bold text-gray-900">{property.agent.name}</div>
-                    <div className="text-sm text-gray-600">Property Agent</div>
+                  <div className="min-w-0">
+                    <div className="font-bold text-gray-900 text-sm sm:text-base truncate">{property.agent.name}</div>
+                    <div className="text-xs sm:text-sm text-gray-600">Property Agent</div>
                   </div>
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-2 sm:space-y-3">
                   <a
                     href={`tel:${property.agent.phone}`}
-                    className="flex items-center gap-3 text-gray-700 hover:text-emerald-600 transition-colors"
+                    className="flex items-center gap-2 sm:gap-3 text-gray-700 hover:text-emerald-600 transition-colors text-sm sm:text-base"
                   >
-                    <Phone className="h-5 w-5" />
-                    <span>{property.agent.phone}</span>
+                    <Phone className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                    <span className="truncate">{property.agent.phone}</span>
                   </a>
                   <a
                     href={`mailto:${property.agent.email}`}
-                    className="flex items-center gap-3 text-gray-700 hover:text-emerald-600 transition-colors"
+                    className="flex items-center gap-2 sm:gap-3 text-gray-700 hover:text-emerald-600 transition-colors text-sm sm:text-base"
                   >
-                    <Mail className="h-5 w-5" />
-                    <span>{property.agent.email}</span>
+                    <Mail className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                    <span className="truncate">{property.agent.email}</span>
                   </a>
                 </div>
               </div>
@@ -325,17 +332,17 @@ export default function PropertyDetailClient({ property }: { property: Property 
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
                     />
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-col sm:flex-row gap-2 sm:gap-2">
                     <button
                       type="submit"
-                      className="flex-1 bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors font-semibold"
+                      className="flex-1 bg-emerald-600 text-white px-4 sm:px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors font-semibold text-sm sm:text-base"
                     >
                       Send
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowContactForm(false)}
-                      className="flex-1 bg-gray-100 text-gray-900 px-6 py-3 rounded-lg hover:bg-gray-200 transition-colors font-semibold"
+                      className="flex-1 bg-gray-100 text-gray-900 px-4 sm:px-6 py-3 rounded-lg hover:bg-gray-200 transition-colors font-semibold text-sm sm:text-base"
                     >
                       Cancel
                     </button>

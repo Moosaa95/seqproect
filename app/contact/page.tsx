@@ -66,70 +66,70 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-20">
+      <section className="py-12 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-12">
             {/* Contact Information */}
             <div className="lg:col-span-1">
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="space-y-8"
+                className="space-y-6 sm:space-y-8"
               >
                 <div>
-                  <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">
                     Contact Information
                   </h2>
-                  <p className="text-gray-600 mb-8">
+                  <p className="text-gray-600 mb-6 sm:mb-8 text-sm sm:text-base">
                     Reach out to us for any inquiries about our properties and services.
                   </p>
                 </div>
 
                 {/* Contact Cards */}
-                <div className="space-y-6">
-                  <div className="bg-white rounded-xl p-6 shadow-lg">
-                    <div className="bg-emerald-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
-                      <MapPin className="h-6 w-6 text-emerald-600" />
+                <div className="space-y-4 sm:space-y-6">
+                  <div className="bg-white rounded-xl p-5 sm:p-6 shadow-lg">
+                    <div className="bg-emerald-100 w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
+                      <MapPin className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-600" />
                     </div>
-                    <h3 className="font-bold text-gray-900 mb-2">Address</h3>
-                    <p className="text-gray-600">
+                    <h3 className="font-bold text-gray-900 mb-2 text-sm sm:text-base">Address</h3>
+                    <p className="text-gray-600 text-sm sm:text-base">
                       Abuja, Nigeria<br />
                       Federal Capital Territory
                     </p>
                   </div>
 
-                  <div className="bg-white rounded-xl p-6 shadow-lg">
-                    <div className="bg-emerald-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
-                      <Phone className="h-6 w-6 text-emerald-600" />
+                  <div className="bg-white rounded-xl p-5 sm:p-6 shadow-lg">
+                    <div className="bg-emerald-100 w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
+                      <Phone className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-600" />
                     </div>
-                    <h3 className="font-bold text-gray-900 mb-2">Phone</h3>
+                    <h3 className="font-bold text-gray-900 mb-2 text-sm sm:text-base">Phone</h3>
                     <a
                       href="tel:+2348034567890"
-                      className="text-gray-600 hover:text-emerald-600 transition-colors"
+                      className="text-gray-600 hover:text-emerald-600 transition-colors text-sm sm:text-base"
                     >
                       +234 803 456 7890
                     </a>
                   </div>
 
-                  <div className="bg-white rounded-xl p-6 shadow-lg">
-                    <div className="bg-emerald-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
-                      <Mail className="h-6 w-6 text-emerald-600" />
+                  <div className="bg-white rounded-xl p-5 sm:p-6 shadow-lg">
+                    <div className="bg-emerald-100 w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
+                      <Mail className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-600" />
                     </div>
-                    <h3 className="font-bold text-gray-900 mb-2">Email</h3>
+                    <h3 className="font-bold text-gray-900 mb-2 text-sm sm:text-base">Email</h3>
                     <a
                       href="mailto:info@seqprojects.com"
-                      className="text-gray-600 hover:text-emerald-600 transition-colors"
+                      className="text-gray-600 hover:text-emerald-600 transition-colors text-sm sm:text-base break-all"
                     >
                       info@seqprojects.com
                     </a>
                   </div>
 
-                  <div className="bg-white rounded-xl p-6 shadow-lg">
-                    <div className="bg-emerald-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
-                      <Clock className="h-6 w-6 text-emerald-600" />
+                  <div className="bg-white rounded-xl p-5 sm:p-6 shadow-lg">
+                    <div className="bg-emerald-100 w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center mb-3 sm:mb-4">
+                      <Clock className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-600" />
                     </div>
-                    <h3 className="font-bold text-gray-900 mb-2">Business Hours</h3>
-                    <div className="text-gray-600 space-y-1">
+                    <h3 className="font-bold text-gray-900 mb-2 text-sm sm:text-base">Business Hours</h3>
+                    <div className="text-gray-600 space-y-1 text-sm sm:text-base">
                       <p>Monday - Friday: 8am - 6pm</p>
                       <p>Saturday: 9am - 4pm</p>
                       <p>Sunday: Closed</p>
@@ -144,12 +144,12 @@ export default function ContactPage() {
               <motion.div
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="bg-white rounded-2xl p-8 shadow-lg"
+                className="bg-white rounded-2xl p-6 sm:p-8 shadow-lg"
               >
-                <h2 className="text-3xl font-bold text-gray-900 mb-2">
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
                   Send Us a Message
                 </h2>
-                <p className="text-gray-600 mb-8">
+                <p className="text-gray-600 mb-6 sm:mb-8 text-sm sm:text-base">
                   Fill out the form below and we'll get back to you as soon as possible.
                 </p>
 
@@ -258,16 +258,16 @@ export default function ContactPage() {
       </section>
 
       {/* Map Section */}
-      <section className="py-20 bg-gray-900">
+      <section className="py-12 sm:py-20 bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-8 sm:mb-12"
           >
-            <h2 className="text-4xl font-bold text-white mb-4">Find Us</h2>
-            <p className="text-gray-400 text-lg">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3 sm:mb-4">Find Us</h2>
+            <p className="text-gray-400 text-base sm:text-lg">
               Visit our office in Abuja, Nigeria
             </p>
           </motion.div>

@@ -23,10 +23,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} font-sans antialiased bg-white`}>
+    <html lang="en" className="scroll-smooth overflow-x-hidden">
+      <body className={`${inter.variable} font-sans antialiased bg-white overflow-x-hidden`}>
         <Navigation />
-        <main className="min-h-screen">{children}</main>
+        <main className="min-h-screen overflow-x-hidden">{children}</main>
         <Footer />
         <FloatingContact />
       </body>

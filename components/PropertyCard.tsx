@@ -27,7 +27,7 @@ export default function PropertyCard({ property, index }: PropertyCardProps) {
       <Link href={`/properties/${property.id}`}>
         <div className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3">
           {/* Image Container */}
-          <div className="relative h-72 overflow-hidden bg-gray-200">
+          <div className="relative h-56 sm:h-64 md:h-72 lg:h-80 overflow-hidden bg-gray-200">
             <motion.div
               animate={{ scale: isHovered ? 1.1 : 1 }}
               transition={{ duration: 0.6, ease: [0.43, 0.13, 0.23, 0.96] }}
@@ -50,9 +50,9 @@ export default function PropertyCard({ property, index }: PropertyCardProps) {
               initial={{ x: -100, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="absolute top-4 left-4"
+              className="absolute top-3 left-3 sm:top-4 sm:left-4"
             >
-              <div className="bg-[#3a3a41] text-white px-4 py-2 rounded-full text-sm font-semibold backdrop-blur-sm bg-opacity-90 shadow-lg">
+              <div className="bg-[#3a3a41] text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold backdrop-blur-sm bg-opacity-90 shadow-lg">
                 For {property.status === 'rent' ? 'Rent' : 'Sale'}
               </div>
             </motion.div>
@@ -63,9 +63,9 @@ export default function PropertyCard({ property, index }: PropertyCardProps) {
                 initial={{ x: 100, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="absolute top-4 right-4"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4"
               >
-                <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-4 py-2 rounded-full text-sm font-semibold backdrop-blur-sm shadow-lg flex items-center gap-1">
+                <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold backdrop-blur-sm shadow-lg flex items-center gap-1">
                   <span>✨</span> Featured
                 </div>
               </motion.div>
@@ -105,52 +105,59 @@ export default function PropertyCard({ property, index }: PropertyCardProps) {
 
             {/* Price */}
             <div className="mb-4 pb-4 border-b border-gray-100">
-              <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-bold text-[#3a3a41]">
+              <div className="flex items-baseline gap-2 flex-wrap">
+                <span className="text-2xl sm:text-3xl font-bold text-[#3a3a41]">
                   {property.currency}{property.price.toLocaleString()}
                 </span>
                 {property.status === 'rent' && (
-                  <span className="text-base text-gray-600 font-medium">/month</span>
+                  <span className="text-sm sm:text-base text-gray-600 font-medium">/month</span>
                 )}
               </div>
             </div>
 
             {/* Features */}
-            <div className="flex items-center justify-between text-gray-600">
+            <div className="flex items-center justify-between gap-2 text-gray-600">
               <motion.div
                 whileHover={{ scale: 1.05 }}
-                className="flex items-center gap-2 bg-gray-50 px-3 py-2 rounded-lg"
+                className="flex items-center gap-1.5 sm:gap-2 bg-gray-50 px-2 sm:px-3 py-2 rounded-lg flex-1 justify-center"
               >
-                <BedDouble className="h-4 w-4 text-[#3a3a41]" />
-                <span className="text-sm font-semibold">{property.bedrooms}</span>
+                <BedDouble className="h-4 w-4 text-[#3a3a41] flex-shrink-0" />
+                <span className="text-xs sm:text-sm font-semibold">{property.bedrooms}</span>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.05 }}
-                className="flex items-center gap-2 bg-gray-50 px-3 py-2 rounded-lg"
+                className="flex items-center gap-1.5 sm:gap-2 bg-gray-50 px-2 sm:px-3 py-2 rounded-lg flex-1 justify-center"
               >
-                <Bath className="h-4 w-4 text-[#3a3a41]" />
-                <span className="text-sm font-semibold">{property.bathrooms}</span>
+                <Bath className="h-4 w-4 text-[#3a3a41] flex-shrink-0" />
+                <span className="text-xs sm:text-sm font-semibold">{property.bathrooms}</span>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.05 }}
-                className="flex items-center gap-2 bg-gray-50 px-3 py-2 rounded-lg"
+                className="flex items-center gap-1.5 sm:gap-2 bg-gray-50 px-2 sm:px-3 py-2 rounded-lg flex-1 justify-center"
               >
-                <Maximize className="h-4 w-4 text-[#3a3a41]" />
-                <span className="text-sm font-semibold">{property.area}m²</span>
+                <Maximize className="h-4 w-4 text-[#3a3a41] flex-shrink-0" />
+                <span className="text-xs sm:text-sm font-semibold">{property.area}m²</span>
               </motion.div>
             </div>
 
-            {/* View Details Button */}
+            {/* View Details Button - Always visible on mobile, hover on desktop */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 10 }}
               transition={{ duration: 0.3 }}
-              className="mt-4"
+              className="mt-4 hidden md:block"
             >
               <div className="w-full bg-[#3a3a41] text-white text-center py-3 rounded-xl font-semibold hover:bg-[#2a2a31] transition-colors">
                 View Details →
               </div>
             </motion.div>
+
+            {/* View Details Button - Always visible on mobile */}
+            <div className="mt-4 md:hidden">
+              <div className="w-full bg-[#3a3a41] text-white text-center py-3 rounded-xl font-semibold active:bg-[#2a2a31] transition-colors">
+                View Details →
+              </div>
+            </div>
           </div>
         </div>
       </Link>

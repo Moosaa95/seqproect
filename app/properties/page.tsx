@@ -72,10 +72,10 @@ export default function PropertiesPage() {
             </div>
 
             {/* Status Filter */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 w-full sm:w-auto">
               <button
                 onClick={() => setFilterStatus('all')}
-                className={`px-4 sm:px-6 py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
+                className={`flex-1 sm:flex-none px-4 sm:px-6 py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
                   filterStatus === 'all'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -85,7 +85,7 @@ export default function PropertiesPage() {
               </button>
               <button
                 onClick={() => setFilterStatus('rent')}
-                className={`px-4 sm:px-6 py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
+                className={`flex-1 sm:flex-none px-4 sm:px-6 py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
                   filterStatus === 'rent'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -95,7 +95,7 @@ export default function PropertiesPage() {
               </button>
               <button
                 onClick={() => setFilterStatus('sale')}
-                className={`px-4 sm:px-6 py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
+                className={`flex-1 sm:flex-none px-4 sm:px-6 py-3 rounded-lg font-medium transition-colors text-sm sm:text-base ${
                   filterStatus === 'sale'
                     ? 'bg-emerald-600 text-white'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -123,8 +123,8 @@ export default function PropertiesPage() {
           </div>
 
           {/* Results Count */}
-          <div className="mt-4 text-gray-600">
-            Showing <span className="font-semibold text-emerald-600">{filteredProperties.length}</span> properties
+          <div className="mt-4 text-gray-600 text-sm sm:text-base">
+            Showing <span className="font-semibold text-emerald-600">{filteredProperties.length}</span> {filteredProperties.length === 1 ? 'property' : 'properties'}
           </div>
         </div>
       </section>
@@ -133,21 +133,21 @@ export default function PropertiesPage() {
       <section className="py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {filteredProperties.length === 0 ? (
-            <div className="text-center py-20">
-              <p className="text-2xl text-gray-600">No properties found matching your criteria</p>
+            <div className="text-center py-12 sm:py-20 px-4">
+              <p className="text-xl sm:text-2xl text-gray-600 mb-4">No properties found matching your criteria</p>
               <button
                 onClick={() => {
                   setSearchTerm('');
                   setFilterStatus('all');
                   setFilterType('all');
                 }}
-                className="mt-6 bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors"
+                className="mt-4 sm:mt-6 bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors text-sm sm:text-base"
               >
                 Clear Filters
               </button>
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {filteredProperties.map((property, index) => (
                 <PropertyCard key={property.id} property={property} index={index} />
               ))}
