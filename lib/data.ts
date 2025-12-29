@@ -514,21 +514,21 @@ export const teamMembers: TeamMember[] = [
     role: 'Managing Director',
     phone: '+234 803 456 7890',
     email: 'info@seqprojects.com',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80'
+    image: 'https://images.unsplash.com/photo-'
   },
   {
     name: 'Fatima Mohammed',
     role: 'Head of Property Management',
     phone: '+234 803 456 7891',
     email: 'info@seqprojects.com',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80'
+    image: 'https://images.unsplash.com/photo'
   },
   {
     name: 'Chidi Okafor',
     role: 'Construction Manager',
     phone: '+234 803 456 7892',
     email: 'info@seqprojects.com',
-    image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80'
+    image: 'https://images.unsplash.com/photo-'
   }
 ];
 
