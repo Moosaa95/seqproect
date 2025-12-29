@@ -15,14 +15,19 @@ import {
   Share2,
   Heart,
   Home as HomeIcon,
-  User
+  User,
+  CalendarCheck,
+  Users
 } from 'lucide-react';
 import ImageWithLoader from '@/components/ImageWithLoader';
+import BookingModal from '@/components/BookingModal';
 import type { Property } from '@/lib/data';
 
 export default function PropertyDetailClient({ property }: { property: Property }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showContactForm, setShowContactForm] = useState(false);
+  const [showBookingModal, setShowBookingModal] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState(property.categorizedImages?.[0]?.category || '');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -77,25 +82,25 @@ export default function PropertyDetailClient({ property }: { property: Property 
                   priority
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 66vw, 800px"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                 <div className="absolute top-4 right-4 flex gap-2">
                   <motion.button
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
-                    className="bg-white/90 backdrop-blur-sm p-3 rounded-full hover:bg-white transition-all shadow-lg"
+                    className="bg-white/90 backdrop-blur-sm p-3 rounded-full hover:bg-white transition-all shadow-lg cursor-pointer"
                   >
                     <Share2 className="h-5 w-5 text-gray-700" />
                   </motion.button>
                   <motion.button
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
-                    className="bg-white/90 backdrop-blur-sm p-3 rounded-full hover:bg-white transition-all shadow-lg"
+                    className="bg-white/90 backdrop-blur-sm p-3 rounded-full hover:bg-white transition-all shadow-lg cursor-pointer"
                   >
                     <Heart className="h-5 w-5 text-gray-700 hover:text-red-500 transition-colors" />
                   </motion.button>
                 </div>
-                <div className="absolute top-4 left-4 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg">
+                <div className="absolute top-4 left-4 bg-linear-to-r from-emerald-600 to-emerald-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg">
                   For {property.status === 'rent' ? 'Rent' : 'Sale'}
                 </div>
               </div>
@@ -107,11 +112,10 @@ export default function PropertyDetailClient({ property }: { property: Property 
                       onClick={() => setCurrentImageIndex(index)}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className={`relative h-16 sm:h-20 md:h-24 rounded-xl overflow-hidden transition-all ${
-                        currentImageIndex === index
-                          ? 'ring-2 sm:ring-4 ring-emerald-600 shadow-lg'
-                          : 'ring-1 ring-gray-200 hover:ring-emerald-300'
-                      }`}
+                      className={`relative h-16 sm:h-20 md:h-24 rounded-xl overflow-hidden transition-all cursor-pointer ${currentImageIndex === index
+                        ? 'ring-2 sm:ring-4 ring-emerald-600 shadow-lg'
+                        : 'ring-1 ring-gray-200 hover:ring-emerald-300'
+                        }`}
                     >
                       <ImageWithLoader
                         src={image}
@@ -133,20 +137,29 @@ export default function PropertyDetailClient({ property }: { property: Property 
               transition={{ delay: 0.1 }}
               className="bg-white rounded-2xl p-4 sm:p-6 md:p-8 shadow-lg w-full"
             >
+              {/* Entity Badge */}
+              {property.entity && (
+                <div className="mb-4">
+                  <span className="inline-block bg-linear-to-r from-emerald-500 to-teal-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-md">
+                    Managed by {property.entity}
+                  </span>
+                </div>
+              )}
+
               <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-6">
                 <div className="flex-1 min-w-0 w-full">
-                  <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2 break-words">{property.title}</h1>
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2 wrap-break-word">{property.title}</h1>
                   <div className="flex items-center text-gray-600">
-                    <MapPin className="h-4 w-4 sm:h-5 sm:w-5 mr-2 flex-shrink-0" />
+                    <MapPin className="h-4 w-4 sm:h-5 sm:w-5 mr-2 shrink-0" />
                     <span className="text-sm sm:text-base md:text-lg">{property.location}</span>
                   </div>
                 </div>
-                <div className="text-left sm:text-right w-full sm:w-auto flex-shrink-0">
+                <div className="text-left sm:text-right w-full sm:w-auto shrink-0">
                   <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-emerald-600 whitespace-nowrap">
                     {property.currency}{property.price.toLocaleString()}
                   </div>
                   {property.status === 'rent' && (
-                    <div className="text-sm sm:text-base text-gray-600">/month</div>
+                    <div className="text-sm sm:text-base text-gray-600">per night</div>
                   )}
                 </div>
               </div>
@@ -169,9 +182,20 @@ export default function PropertyDetailClient({ property }: { property: Property 
                   <div className="text-sm text-gray-600">Living Rooms</div>
                 </div>
                 <div className="text-center">
-                  <Maximize className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-gray-900">{property.area}</div>
-                  <div className="text-sm text-gray-600">m²</div>
+                  {property.status === 'rent' && property.guests && (
+                    <>
+                      <Users className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
+                      <div className="text-2xl font-bold text-gray-900">{property.guests}</div>
+                      <div className="text-sm text-gray-600">Guests</div>
+                    </>
+                  )}
+                  {property.status === 'sale' && property.area && (
+                    <>
+                      <Maximize className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
+                      <div className="text-2xl font-bold text-gray-900">{property.area} sqft</div>
+                      <div className="text-sm text-gray-600">Area</div>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -213,7 +237,7 @@ export default function PropertyDetailClient({ property }: { property: Property 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {property.amenities.map((amenity, index) => (
                   <div key={index} className="flex items-center gap-2 sm:gap-3">
-                    <div className="bg-emerald-100 p-1.5 sm:p-2 rounded-full flex-shrink-0">
+                    <div className="bg-emerald-100 p-1.5 sm:p-2 rounded-full shrink-0">
                       <Check className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600" />
                     </div>
                     <span className="text-gray-700 text-sm sm:text-base">{amenity}</span>
@@ -221,6 +245,62 @@ export default function PropertyDetailClient({ property }: { property: Property 
                 ))}
               </div>
             </motion.div>
+
+            {/* Categorized Image Gallery */}
+            {property.categorizedImages && property.categorizedImages.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="bg-white rounded-2xl p-6 sm:p-8 shadow-lg"
+              >
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">Explore the Apartment</h2>
+
+                {/* Category Tabs */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {property.categorizedImages.map((category) => (
+                    <button
+                      key={category.category}
+                      onClick={() => setSelectedCategory(category.category)}
+                      className={`px-4 py-2 rounded-lg font-medium transition-all cursor-pointer ${selectedCategory === category.category
+                        ? 'bg-emerald-600 text-white shadow-md'
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        }`}
+                    >
+                      {category.category}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Images Grid */}
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                  {property.categorizedImages
+                    .find((cat) => cat.category === selectedCategory)
+                    ?.images.map((image, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.1 }}
+                        className="relative h-48 rounded-xl overflow-hidden group cursor-pointer shadow-md hover:shadow-xl transition-shadow"
+                      >
+                        <ImageWithLoader
+                          src={image}
+                          alt={`${selectedCategory} view ${index + 1}`}
+                          fill
+                          className="object-cover group-hover:scale-110 transition-transform duration-300"
+                          sizes="(max-width: 768px) 50vw, 33vw"
+                        />
+                        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                          <div className="absolute bottom-3 left-3 text-white text-sm font-medium">
+                            {selectedCategory}
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))}
+                </div>
+              </motion.div>
+            )}
           </div>
 
           {/* Right Column - Contact Agent */}
@@ -236,7 +316,7 @@ export default function PropertyDetailClient({ property }: { property: Property 
               {/* Agent Info */}
               <div className="mb-4 sm:mb-6 pb-4 sm:pb-6 border-b">
                 <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
-                  <div className="bg-emerald-100 p-2 sm:p-3 rounded-full flex-shrink-0">
+                  <div className="bg-emerald-100 p-2 sm:p-3 rounded-full shrink-0">
                     <User className="h-6 w-6 sm:h-8 sm:w-8 text-emerald-600" />
                   </div>
                   <div className="min-w-0">
@@ -249,14 +329,14 @@ export default function PropertyDetailClient({ property }: { property: Property 
                     href={`tel:${property.agent.phone}`}
                     className="flex items-center gap-2 sm:gap-3 text-gray-700 hover:text-emerald-600 transition-colors text-sm sm:text-base"
                   >
-                    <Phone className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                    <Phone className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
                     <span className="truncate">{property.agent.phone}</span>
                   </a>
                   <a
                     href={`mailto:${property.agent.email}`}
                     className="flex items-center gap-2 sm:gap-3 text-gray-700 hover:text-emerald-600 transition-colors text-sm sm:text-base"
                   >
-                    <Mail className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" />
+                    <Mail className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
                     <span className="truncate">{property.agent.email}</span>
                   </a>
                 </div>
@@ -268,19 +348,20 @@ export default function PropertyDetailClient({ property }: { property: Property 
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
+                    onClick={() => setShowBookingModal(true)}
+                    className="w-full bg-linear-to-r from-emerald-600 to-emerald-700 text-white px-6 py-3 rounded-xl hover:shadow-lg hover:shadow-emerald-500/50 transition-all font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <CalendarCheck className="h-5 w-5" />
+                    Book Now
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => setShowContactForm(true)}
-                    className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 text-white px-6 py-3 rounded-xl hover:shadow-lg hover:shadow-emerald-500/50 transition-all font-semibold"
+                    className="w-full bg-gray-900 text-white px-6 py-3 rounded-xl hover:bg-gray-800 transition-all font-semibold cursor-pointer"
                   >
                     Send Message
                   </motion.button>
-                  <motion.a
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    href={`tel:${property.agent.phone}`}
-                    className="block w-full bg-gray-100 text-gray-900 px-6 py-3 rounded-xl hover:bg-gray-200 transition-colors font-semibold text-center"
-                  >
-                    Call Now
-                  </motion.a>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -335,14 +416,14 @@ export default function PropertyDetailClient({ property }: { property: Property 
                   <div className="flex flex-col sm:flex-row gap-2 sm:gap-2">
                     <button
                       type="submit"
-                      className="flex-1 bg-emerald-600 text-white px-4 sm:px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors font-semibold text-sm sm:text-base"
+                      className="flex-1 bg-emerald-600 text-white px-4 sm:px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors font-semibold text-sm sm:text-base cursor-pointer"
                     >
                       Send
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowContactForm(false)}
-                      className="flex-1 bg-gray-100 text-gray-900 px-4 sm:px-6 py-3 rounded-lg hover:bg-gray-200 transition-colors font-semibold text-sm sm:text-base"
+                      className="flex-1 bg-gray-100 text-gray-900 px-4 sm:px-6 py-3 rounded-lg hover:bg-gray-200 transition-colors font-semibold text-sm sm:text-base cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -353,6 +434,13 @@ export default function PropertyDetailClient({ property }: { property: Property 
           </div>
         </div>
       </div>
+
+      {/* Booking Modal */}
+      <BookingModal
+        isOpen={showBookingModal}
+        onClose={() => setShowBookingModal(false)}
+        propertyTitle={property.title}
+      />
     </div>
   );
 }
